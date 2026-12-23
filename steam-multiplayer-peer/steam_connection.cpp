@@ -7,7 +7,7 @@ void SteamConnection::_bind_methods() {
 EResult SteamConnection::_raw_send(Ref<SteamPacketPeer> packet) {
 	SteamNetworkingMessage_t *msg = SteamNetworkingUtils()->AllocateMessage(packet->size);
 	ERR_FAIL_NULL_V(msg, k_EResultFail);
-	memcpy(msg->m_pData, packet->data, packet->size);
+	memcpy(msg->m_pData, packet->data.ptr(), packet->size);
 	msg->m_conn = steam_connection;
 	msg->m_nFlags = packet->transfer_mode;
 	msg->m_idxLane = packet->transfer_channel;
@@ -100,7 +100,7 @@ Error SteamConnection::send_peer(uint32_t peer_id) {
 }
 
 Error SteamConnection::_send_setup_peer(const SetupPeerPayload payload) {
-	Ref<SteamPacketPeer> packet = Ref<SteamPacketPeer>(memnew(SteamPacketPeer((void *)&payload, sizeof(SetupPeerPayload), MultiplayerPeer::TRANSFER_MODE_RELIABLE)));
+	Ref<SteamPacketPeer> packet = Ref<SteamPacketPeer>(memnew(SteamPacketPeer((void *)&payload, sizeof(SetupPeerPayload), SteamPacketPeer::SEND_RELIABLE)));
 	return send(packet);
 }
 

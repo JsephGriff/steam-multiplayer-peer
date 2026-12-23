@@ -4,6 +4,7 @@
 #include "steam/steam_api_flat.h"
 #include <godot_cpp/classes/os.hpp>
 #include <godot_cpp/classes/ref_counted.hpp>
+#include <godot_cpp/templates/local_vector.hpp>
 
 #define MAX_STEAM_PACKET_SIZE k_cbMaxSteamNetworkingSocketsMessageSizeSend
 
@@ -25,13 +26,14 @@ public:
 		SEND_AUTORESTART_BROKEN_SESSION = k_nSteamNetworkingSend_AutoRestartBrokenSession
 	};
 
-	uint8_t data[MAX_STEAM_PACKET_SIZE];
+	TightLocalVector<uint8_t> data;
 	uint32_t size = 0;
-	uint64_t sender;
+	int sender_peer_id = -1;
 	int transfer_mode = SEND_RELIABLE;
 	int transfer_channel = 0;
 	SteamPacketPeer();
 	SteamPacketPeer(const void *p_buffer, uint32_t p_buffer_size, int transferMode, int p_transfer_channel = 0);
+	void set_data(const void *p_buffer, uint32_t p_buffer_size);
 
 protected:
 	static void _bind_methods();

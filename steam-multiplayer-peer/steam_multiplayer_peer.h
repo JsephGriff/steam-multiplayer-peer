@@ -3,7 +3,6 @@
 
 #include <godot_cpp/classes/multiplayer_peer_extension.hpp>
 #include <godot_cpp/templates/hash_map.hpp>
-#include <godot_cpp/classes/time.hpp>
 
 // Include Steamworks API headers
 #include "map"
@@ -20,8 +19,6 @@ class SteamMultiplayerPeer : public MultiplayerPeerExtension {
 	GDCLASS(SteamMultiplayerPeer, MultiplayerPeerExtension)
 
 private:
-	// Used to record the time of the last handshake packet sent
-    uint64_t last_handshake_time = 0;
 	enum Mode {
 		MODE_NONE,
 		MODE_SERVER,
@@ -231,6 +228,7 @@ private:
 	const int _get_steam_transfer_flag();
 	int32_t _get_max_channels() const;
 	void _configure_lanes(HSteamNetConnection p_connection);
+	void _drop_client(uint64_t steam_id);
 	ConnectionStatus connection_status = ConnectionStatus::CONNECTION_DISCONNECTED;
 
 	// Networking Sockets callbacks /////////
